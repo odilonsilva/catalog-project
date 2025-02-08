@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Definindo variáveis CSS */
+:root {
+  --bg-color: #34344f;
+  --foreground-color: #44445f;
+  --text-color: var(--color-indigo-300);
+  --border-color: #54546f;
+  --hover-bg-color: #44445f;
+  --hover-border-color: var(--color-indigo-300);
+}
+
+body {
+  @apply bg-[var(--bg-color)] min-h-screen flex flex-col pl-4 pr-4 text-[var(--text-color)];
+}
+
+.border-color-default {
+  @apply border-[var(--border-color)];
+}
+
+.card {
+  @apply shadow-md border border-[var(--border-color)]  rounded-md p-4 w-[240px] hover:bg-[var(--hover-bg-color)] 
+  hover:border-[var(--hover-border-color)];
+  transition: all 0.3s;
+}
+
+.card:hover .card-options {
+  bottom: 0;
+  opacity: 1;
+  z-index: 1;
+}
+
+.card-options {
+  @apply flex flex-col p-4 w-full h-full items-center justify-center absolute left-0 -bottom-24 opacity-0 backdrop-blur-xl;
+  transition: z-index 0s, all 0.3s;
+  z-index: -10;
+}
+
+.card-options-itens {
+  @apply flex gap-2 hover:underline hover:text-white cursor-pointer mt-2;
+  transition: all 0.3s;
+}
+
+.breadcrumb {
+  @apply flex justify-center items-center gap-2 p-2 rounded-md hover:shadow-md hover:text-indigo-950 hover:bg-indigo-300;
+  transition: all 0.3s;
+}
+
+.breadcrumb:hover button {
+  opacity: 1;
+}
